@@ -7,7 +7,7 @@ on:
 
 jobs:
   windows:
-    runs-on: windows-latest
+    runs-on: windows-15
     steps:
       - uses: actions/checkout@v4
       - run: cmake -B build
