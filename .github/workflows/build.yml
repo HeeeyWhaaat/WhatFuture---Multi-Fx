@@ -1,1 +1,31 @@
 
+name: Build VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrapMultiFX-Windows
+          path: build/MultiFX_artefacts/Release/VST3
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - run: cmake --build build --config Release --parallel
+      - run: cd build/MultiFX_artefacts/Release/VST3 && ditto -c -k --keepParent "Trap MultiFX.vst3" "$GITHUB_WORKSPACE/TrapMultiFX-mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrapMultiFX-Mac
+          path: TrapMultiFX-mac.zip
