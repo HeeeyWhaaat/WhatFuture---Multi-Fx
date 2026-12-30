@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13")
+project(MultiFX VERSION 1.0.0)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(MultiFX PRODUCT_NAME "Trap MultiFX" COMPANY_NAME "Producer"
+    PLUGIN_MANUFACTURER_CODE Prod PLUGIN_CODE Tmfx FORMATS VST3 VST3_CATEGORIES Fx)
+target_sources(MultiFX PRIVATE Source/Plugin.cpp)
+target_compile_definitions(MultiFX PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(MultiFX PRIVATE juce::juce_audio_utils PUBLIC juce::juce_recommended_config_flags)
